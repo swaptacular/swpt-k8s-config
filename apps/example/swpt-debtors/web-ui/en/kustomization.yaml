@@ -66,7 +66,7 @@ replicas:
 images:
 - name: swpt-debtors-ui
   newName: ghcr.io/swaptacular/swpt_debtors_ui
-  digest: sha256:7cea7f42b12ac7b7aba60427d7763bf7ef048f72d8fb17e8ff58861ef2a2d2f0
+  digest: sha256:a22d56a4809d2c7423716969b98153fe12ff0f6b391d2f3c40b101f38593060e
 
 resources:
 - ../../../../base/swpt-debtors/web-ui/swpt-debtors-ui.yaml
