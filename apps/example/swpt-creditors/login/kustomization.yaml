@@ -157,7 +157,7 @@ replicas:
 images:
 - name: swpt-login
   newName: ghcr.io/swaptacular/swpt_login
-  digest: sha256:008633f0117a4ba43847e483ecc612ed65bf66059192285da1bbc0b28ef3cdf7
+  digest: sha256:522323756d565a60efae9cbf579fd1858d6eb93d0b4633a9fb633125960b2947
 - name: smtp-smarthost
   newName: ghcr.io/swaptacular/docker_postfix
   digest: sha256:0d70a6b1eb0e375cc2fcfd7f4d7a02203a84f90f3e677adb0311f9be2dbe2acd
