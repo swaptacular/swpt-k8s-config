@@ -73,7 +73,7 @@ replicas:
 images:
 - name: swpt-creditors-ui
   newName: ghcr.io/swaptacular/swpt_creditors_ui_bg
-  digest: sha256:039019ef48debec224754f0cabd7eb46f0fb78a859b851c80855d99cafc5505b
+  digest: sha256:878ff8a572c917983322f36979539712aea0c512018215fc18356338ead12132
 
 resources:
 - ../../../../base/swpt-creditors/web-ui/swpt-creditors-ui.yaml
