@@ -45,7 +45,7 @@ configMapGenerator:
   # The name of the CSS style-sheet that will be used. Currently, the
   # available names are "default" and "alt1". The default style-sheet
   # name is "default".
-  - STYLE_NAME=default
+  - STYLE_NAME=alt1
 
   # Optional URL for users to go to, to recover their wrongfully
   # suspended accounts. This is not needed if no user accounts have
