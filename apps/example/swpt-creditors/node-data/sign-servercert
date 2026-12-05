@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -e
 
 if [[ "$#" != 2 && "$#" != 3 || "$1" == "--help" ]]; then
@@ -28,10 +28,36 @@ function find_script_dir {
 }
 
 function get_dn_filed {
-    sed_expr='s/^.*\b'
-    sed_expr+="$1"
-    sed_expr+=' = ([^,]*).*$/\1/p'
-    echo "$2" | sed -nE "$sed_expr"
+    # Match exactly three complete, permitted attributes in any order.
+    # No quoted/escaped values, extra attributes or multi-valued RDNs.
+    local attribute='(O = Swaptacular Nodes Registry|OU = Accounting Authorities'
+    attribute+='|OU = Creditors Agents|OU = Debtors Agents|serialNumber = [0123456789abcdef]+)'
+    local pattern="^(subject|issuer)=$attribute, $attribute, $attribute"'$'
+    if [[ "$2" =~ $pattern ]]; then
+        local organization= unit= serial= field
+        for field in "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "${BASH_REMATCH[4]}"; do
+            case "$field" in
+                'O = '*) organization=${field#O = } ;;
+                'OU = '*) unit=${field#OU = } ;;
+                'serialNumber = '*) serial=${field#serialNumber = } ;;
+            esac
+        done
+        # All three attributes must be present. With exactly three fields,
+        # this also rules out duplicates. Check the role-specific ID length.
+        if [[ -n "$organization" ]]; then
+            case "$unit:${#serial}" in
+                'Accounting Authorities:8'|'Creditors Agents:32'|'Debtors Agents:32')
+                    case "$1" in
+                        O) printf '%s\n' "$organization"; return 0 ;;
+                        OU) printf '%s\n' "$unit"; return 0 ;;
+                        serialNumber) printf '%s\n' "$serial"; return 0 ;;
+                    esac
+                    ;;
+            esac
+        fi
+    fi
+    echo 'ERROR: The distinguished name does not match the Swaptacular node format.' >&2
+    return 1
 }
 
 find_script_dir || exit 3

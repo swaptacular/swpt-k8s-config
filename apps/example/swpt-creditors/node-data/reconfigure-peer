@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -e
 set -o pipefail
 
@@ -50,7 +50,7 @@ if [ -s "$peer_crt_file" ]; then
     if [[ "$new_value" == "--deactivate" ]]; then
         if [ ! -e "$deactivation_marker" ]; then
             echo "Deactivating peer $1..."
-            date -I > "$deactivation_marker"
+            date '+%Y-%m-%d' > "$deactivation_marker"
         fi
     else
         old_value="$(cat "$peer_dir/queues.txt")"

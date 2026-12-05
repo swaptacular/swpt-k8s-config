@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -e
 
 function find_script_dir {
@@ -55,7 +55,7 @@ if [ -s "$bundle_file" ]; then
 fi
 
 required_files=("$DIR/root-ca.crt" "$DIR/db/root-ca.csr")
-for file in ${required_files[@]} "$DIR/nodeinfo/stomp.toml"; do
+for file in "${required_files[@]}" "$DIR/nodeinfo/stomp.toml"; do
     if [ ! -f "$file" ]; then
         echo
         echo "ERROR: $file does not exist."
@@ -70,7 +70,7 @@ trap delete_temp_dir EXIT
 echo 'Creating nodeinfo.zip file...'
 pushd . > /dev/null
 cd "$DIR/nodeinfo"
-date -I > updated-at.txt
+date '+%Y-%m-%d' > updated-at.txt
 zip -rX "$temp_dir/nodeinfo.zip" *
 popd > /dev/null
 echo
@@ -85,7 +85,7 @@ openssl dgst -sha256 \
     "$temp_dir/nodeinfo.zip"
 
 zip -Xj -n ".zip" "$bundle_file" \
-    ${required_files[@]} \
+    "${required_files[@]}" \
     "$temp_dir/nodeinfo.zip" \
     "$temp_dir/nodeinfo.signature"
 
