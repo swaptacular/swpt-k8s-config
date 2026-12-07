@@ -10,7 +10,7 @@ spec:
   - port: prometheus
     scheme: http
     path: /metrics
-    interval: 15s
+    interval: 1m
     scrapeTimeout: 14s
     relabelings:
       - sourceLabels: [__metrics_path__]
@@ -23,7 +23,7 @@ spec:
       family:
         - queue_coarse_metrics
         - queue_metrics
-    interval: 15s
+    interval: 1m
     scrapeTimeout: 14s
     relabelings:
       - sourceLabels: [__metrics_path__]

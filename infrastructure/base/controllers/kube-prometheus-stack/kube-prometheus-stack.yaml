@@ -133,6 +133,7 @@ spec:
           sha: ""
         replicas: 1  # must be exactly 1
         retention: 10d
+        scrapeInterval: 1m
         externalUrl: https://127.0.0.1/prometheus/  # The IP address will be automatically replaced.
         routePrefix: /prometheus/
         storageSpec:
@@ -246,6 +247,11 @@ spec:
         enabled: false
       testFramework:
         enabled: false
+
+    kubelet:
+      serviceMonitor:
+        # Override the chart's shorter cAdvisor scrape interval.
+        interval: 1m
 
     kube-state-metrics:
       image:
