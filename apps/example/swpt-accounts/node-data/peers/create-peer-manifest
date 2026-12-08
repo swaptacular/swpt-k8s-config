@@ -18,6 +18,17 @@ peer_id="$1"
 number_of_queues="$(cat $peer_id/queues.txt)"
 nodeinfo_updated_at="$(cat $peer_id/nodeinfo/updated-at.txt)"
 
+# The "updated-at.txt" file comes from the peer's info-bundle, and its
+# contents gets embedded in the generated YAML file. Therefore, we
+# must make sure that it contains nothing but a date (YYYY-MM-DD).
+date_regex='^[0123456789]{4}-[0123456789]{2}-[0123456789]{2}$'
+if ! [[ "$nodeinfo_updated_at" =~ $date_regex ]]; then
+    echo
+    echo "ERROR: $peer_id/nodeinfo/updated-at.txt does not contain a valid date."
+    echo
+    exit 1
+fi
+
 if [ -e "$peer_id/DEACTIVATED" ]; then
     # The peer has been deactivated.
     container_arg0="swpt-drainer"

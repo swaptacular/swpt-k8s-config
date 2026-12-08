@@ -213,6 +213,18 @@ function save_subnet {
     esac
 }
 
+function verify_regular_files {
+    # Info-bundles must contain only regular files and directories.
+    # Symbolic links (or other special files) could make us read or
+    # write files outside of the info-bundle.
+    if [ -n "$(find "$1" ! -type f ! -type d -print -quit)" ]; then
+        echo
+        echo 'ERROR: The info-bundle contains symbolic links or special files.'
+        echo
+        exit 1
+    fi
+}
+
 function update_peer_manifest {
     if [ -x "$DIR/peers/create-peer-manifest" ]; then
         echo "Updating peer manifest file..."
@@ -229,11 +241,13 @@ chmod a+x "$temp_dir"
 trap delete_temp_dir EXIT
 
 unzip "$1" -d "$temp_dir"
+verify_regular_files "$temp_dir"
 temp_csr_file="$temp_dir/root-ca.csr"
 verify_root_crt_files "$temp_dir/root-ca.crt" "$temp_csr_file"
 verify_nodeinfo "$temp_dir/nodeinfo.zip" "$temp_dir/nodeinfo.signature"
 echo
 unzip -d "$temp_dir/nodeinfo" "$temp_dir/nodeinfo.zip"
+verify_regular_files "$temp_dir/nodeinfo"
 rm "$temp_dir/nodeinfo.zip" "$temp_dir/nodeinfo.signature"
 
 DN_O=$(get_dn_filed O "$DN")
