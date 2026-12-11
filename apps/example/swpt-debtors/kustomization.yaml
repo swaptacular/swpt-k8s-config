@@ -416,10 +416,10 @@ replicas:
 images:
 - name: swpt-debtors
   newName: ghcr.io/swaptacular/swpt_debtors
-  digest: sha256:0a64aa43ef1f732b8149a4e967b6d7a486288f5f1493114e028ec5dd55337dd3
+  digest: sha256:d466e5214bfa1714e0d80b174ae9b7402c9bd2fc7cf6691c208ec35250cd265c
 - name: swpt-debtors-swagger-ui
   newName: ghcr.io/swaptacular/swpt_debtors_swagger_ui
-  digest: sha256:d2feab29a291b1b2d2dec5342fb31a1b610ef624138d62312dd7db8aab091dd4
+  digest: sha256:f0aaf956db0bd1c3eeed729665db4bacc5777a2ab517c1342ec7a5daaa1ff9b8
 - name: swpt-apiproxy
   newName: ghcr.io/swaptacular/swpt_apiproxy
   digest: sha256:7a396d200c4c023f5cf46a3dc45d202917df4ef184e33580c3177a70c4a3675b
