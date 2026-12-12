@@ -461,7 +461,8 @@ metadata:
     app.kubernetes.io/component: janitor
 spec:
   concurrencyPolicy: Forbid
-  schedule: "0 */1 * * *"
+  schedule: "23 * * * *"
+  timeZone: "Etc/UTC"
   jobTemplate:
     spec:
       template:
