@@ -38,6 +38,8 @@ spec:
     # the PosgreSQL cluster.
     - name: pg_cluster_restart_attempt
       value: attempt-0
+    - name: BACKUP_SCHEDULE
+      value: "9 1 * * *"
   # # Uncommenting the next lines will create a standby cluster from
   # # the S3 backup. The path must be changed accordingly. Once the
   # # standby cluster has been sycnronized, commenting the lines again
