@@ -271,18 +271,6 @@ cluster. You can even run multiple instances of the same node type,
 but in this case you would need to make sure that the name of each
 node's subdirectory is unique.
 
-The example spreads daily PostgreSQL base backups across 01:04–01:44
-UTC in five-minute steps. Each `postgres-cluster.yaml` sets
-`BACKUP_SCHEDULE` in `spec.env`, overriding the operator's shared
-default. When copying a shard or worker, choose a separate backup
-minute for the new database. Continuous WAL archiving is unaffected.
-
-For an existing cluster, apply the example's backup and Dragonfly
-snapshot schedules to your own files under `apps/$CLUSTER_NAME/`.
-Changing the database environment can restart PostgreSQL pods, so
-roll out one database at a time. The hourly Hydra janitor schedules
-are inherited from `apps/base/`.
-
 In this example, we will presume that you want to run an accounting
 authority node, but if you want to run a different type of node (or
 more than one type of node), the only difference would be the names of
