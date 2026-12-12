@@ -39,6 +39,9 @@
   path: /spec/patroni
   value:
     synchronous_mode: true
+    loop_wait: 10
+    retry_timeout: 40
+    ttl: 100
 
 - op: test
   path: /spec/additionalVolumes

@@ -846,6 +846,38 @@ FluxCD will periodically check for changes in the repository hosted on
 the Git server in your Kubernetes cluster and reconcile the state of
 the cluster.
 
+### Patroni timing and recovery
+
+The PostgreSQL patches under `apps/base/` give Patroni more time to
+renew the leader lock when the Kubernetes API is slow. All intervals
+are in seconds. The HA loop still runs on a 10-second target interval
+(`loop_wait`). The retry budget for Kubernetes and PostgreSQL operations
+(`retry_timeout`) increases from 10 to 40. The leader lock lifetime
+(`ttl`) increases from 30 to 100. Keep
+`loop_wait + 2 * retry_timeout <= ttl` when tuning these
+[Patroni settings](https://github.com/patroni/patroni/blob/v4.0.4/docs/dynamic_configuration.rst).
+
+These values favor single-instance clusters. A replica may have to
+wait up to 100 seconds from the last renewal for the lock to expire
+after a primary failure. Allow additional time for election and
+promotion. Review this trade-off before adding replicas. A prolonged
+stall can still cause demotion, and these settings cannot prevent an
+out-of-memory kill.
+
+For an existing deployment, check the effective configuration before
+and after the Postgres Operator reconciles the changes. For example,
+run this command for the accounts database and repeat for one pod in
+each PostgreSQL cluster, adjusting the namespace and pod name as needed.
+
+```console
+$ kubectl -n swpt-accounts exec db-0 -c postgres -- curl -fsS http://localhost:8008/config
+```
+
+Check `loop_wait`, `retry_timeout` and `ttl` in the response. To roll
+back, explicitly set all three fields to their previous values in the
+base patches and reconcile again. Removing the fields alone can leave
+the last values in Patroni's dynamic configuration.
+
 ## Scaling up
 
 As the number of users grow, you may need to increase the number of
