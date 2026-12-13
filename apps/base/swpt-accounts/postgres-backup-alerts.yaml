@@ -2,12 +2,11 @@ apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
   name: postgres-backup-alerts
-  namespace: monitoring
   labels:
     release: prometheus
 spec:
   groups:
-  - name: swaptacular.postgres.backups
+  - name: NAMESPACE.postgres.backups
     interval: 1m
     rules:
     # The Spilo PodMonitor uses the PostgreSQL cluster name as "service".
@@ -18,7 +17,7 @@ spec:
         max by (namespace, service) (
           label_replace(
             kube_statefulset_created{
-              namespace=~"swpt-.+",
+              namespace='NAMESPACE',
               statefulset=~"(db|hydra-db|login-db|trade-solver-db|trade-worker-db)(-[01]+)?"
             } and on (namespace, statefulset) (kube_statefulset_replicas > 0),
             "service", "$1", "statefulset", "(.+)"
@@ -30,18 +29,18 @@ spec:
     - record: swpt:postgres_backup_age_seconds
       expr: |
         time() - (
-          max by (namespace, service) (walg_newest_basebackup{job=~".+/spilo"} > 0)
+          max by (namespace, service) (walg_newest_basebackup{namespace='NAMESPACE',job=~".+/spilo"} > 0)
           or (
-            swpt:postgres_created_seconds:max
+            swpt:postgres_created_seconds:max{namespace='NAMESPACE'}
             and on (namespace, service) (walg_newest_basebackup{job=~".+/spilo"} == 0)
           )
-          or max by (namespace, service) (walg_newest_basebackup{job=~".+/spilo"} == 0)
+          or max by (namespace, service) (walg_newest_basebackup{namespace='NAMESPACE',job=~".+/spilo"} == 0)
         )
 
     - alert: PostgresBackupOverdue
       # Keep the warning active while the critical alert is pending.
       expr: |
-        swpt:postgres_backup_age_seconds > 26 * 3600
+        swpt:postgres_backup_age_seconds{namespace='NAMESPACE'} > 26 * 3600
         and swpt:postgres_backup_age_seconds <= 48 * 3600 + 5 * 60
       for: 5m
       labels:
@@ -51,7 +50,7 @@ spec:
         description: 'WAL-G lists no base backup from the last 26 hours. Check the scheduled backup logs and object storage access.'
 
     - alert: PostgresBackupCritical
-      expr: swpt:postgres_backup_age_seconds > 48 * 3600
+      expr: swpt:postgres_backup_age_seconds{namespace='NAMESPACE'} > 48 * 3600
       for: 5m
       labels:
         severity: critical
@@ -61,7 +60,7 @@ spec:
 
     - alert: PostgresBackupRetentionLow
       expr: |
-        max by (namespace, service) (walg_basebackup_count{job=~".+/spilo"}) < 3
+        max by (namespace, service) (walg_basebackup_count{namespace='NAMESPACE',job=~".+/spilo"}) < 3
         and on (namespace, service) (time() - swpt:postgres_created_seconds:max > 72 * 3600)
       for: 1h
       labels:
@@ -72,8 +71,8 @@ spec:
 
     - alert: PostgresWALIntegrityFailure
       expr: |
-        max by (namespace, service) (walg_wal_integrity_status{job=~".+/spilo",status="FAILURE"} == 1)
-        or max by (namespace, service) (walg_wal_archive_missing_count{job=~".+/spilo"} > 0)
+        max by (namespace, service) (walg_wal_integrity_status{namespace='NAMESPACE',job=~".+/spilo",status="FAILURE"} == 1)
+        or max by (namespace, service) (walg_wal_archive_missing_count{namespace='NAMESPACE',job=~".+/spilo"} > 0)
       for: 10m
       labels:
         severity: critical
@@ -82,7 +81,7 @@ spec:
         description: 'WAL-G reports failed integrity or missing WAL segments. Check the archive for gaps that can prevent point-in-time recovery.'
 
     - alert: PostgresWALArchivingFailed
-      expr: max by (namespace, service) (increase(pg_stat_archiver_failed_count{job=~".+/spilo"}[15m])) > 0
+      expr: max by (namespace, service) (increase(pg_stat_archiver_failed_count{namespace='NAMESPACE',job=~".+/spilo"}[15m])) > 0
       labels:
         severity: warning
       annotations:
@@ -94,8 +93,8 @@ spec:
     - alert: PostgresBackupMonitoringMissing
       expr: |
         (
-          swpt:postgres_created_seconds:max
-          or max by (namespace, service) (up{job=~".+/spilo"})
+          swpt:postgres_created_seconds:max{namespace='NAMESPACE'}
+          or max by (namespace, service) (up{namespace='NAMESPACE',job=~".+/spilo"})
         )
         unless on (namespace, service) (
           (patroni_primary{job=~".+/spilo"} == 1)

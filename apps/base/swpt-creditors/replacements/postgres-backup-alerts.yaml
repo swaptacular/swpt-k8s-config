@@ -1,0 +1,41 @@
+# Each expression reserves single quotes for the namespace in each
+# union branch. Other matchers use double quotes.
+source:
+  kind: PrometheusRule
+  name: postgres-backup-alerts
+  fieldPath: metadata.namespace
+targets:
+  - select:
+      kind: PrometheusRule
+      name: postgres-backup-alerts
+    fieldPaths:
+      - spec.groups.0.name
+    options:
+      delimiter: "."
+      index: 0
+  - select:
+      kind: PrometheusRule
+      name: postgres-backup-alerts
+    fieldPaths:
+      - spec.groups.0.rules.*.expr
+    options:
+      delimiter: "'"
+      index: 1
+  - select:
+      kind: PrometheusRule
+      name: postgres-backup-alerts
+    fieldPaths:
+      - spec.groups.0.rules.[record=swpt:postgres_backup_age_seconds].expr
+      - spec.groups.0.rules.[alert=PostgresWALIntegrityFailure].expr
+      - spec.groups.0.rules.[alert=PostgresBackupMonitoringMissing].expr
+    options:
+      delimiter: "'"
+      index: 3
+  - select:
+      kind: PrometheusRule
+      name: postgres-backup-alerts
+    fieldPaths:
+      - spec.groups.0.rules.[record=swpt:postgres_backup_age_seconds].expr
+    options:
+      delimiter: "'"
+      index: 5
