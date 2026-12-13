@@ -1,0 +1,114 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: postgres-backup-alerts
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  groups:
+  - name: swaptacular.postgres.backups
+    interval: 1m
+    rules:
+    # The Spilo PodMonitor uses the PostgreSQL cluster name as "service".
+    # Keep an independent inventory even if all scrape targets disappear.
+    # Shards and trade workers can have a binary suffix.
+    - record: swpt:postgres_created_seconds:max
+      expr: |
+        max by (namespace, service) (
+          label_replace(
+            kube_statefulset_created{
+              namespace=~"swpt-.+",
+              statefulset=~"(db|hydra-db|login-db|trade-solver-db|trade-worker-db)(-[01]+)?"
+            } and on (namespace, statefulset) (kube_statefulset_replicas > 0),
+            "service", "$1", "statefulset", "(.+)"
+          )
+        )
+
+    # Only the primary publishes WAL-G data. A zero timestamp means the
+    # archive is empty. Allow a new installation its first daily backup.
+    - record: swpt:postgres_backup_age_seconds
+      expr: |
+        time() - (
+          max by (namespace, service) (walg_newest_basebackup{job=~".+/spilo"} > 0)
+          or (
+            swpt:postgres_created_seconds:max
+            and on (namespace, service) (walg_newest_basebackup{job=~".+/spilo"} == 0)
+          )
+          or max by (namespace, service) (walg_newest_basebackup{job=~".+/spilo"} == 0)
+        )
+
+    - alert: PostgresBackupOverdue
+      # Keep the warning active while the critical alert is pending.
+      expr: |
+        swpt:postgres_backup_age_seconds > 26 * 3600
+        and swpt:postgres_backup_age_seconds <= 48 * 3600 + 5 * 60
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: 'PostgreSQL backup overdue for {{ $labels.namespace }}/{{ $labels.service }}'
+        description: 'WAL-G lists no base backup from the last 26 hours. Check the scheduled backup logs and object storage access.'
+
+    - alert: PostgresBackupCritical
+      expr: swpt:postgres_backup_age_seconds > 48 * 3600
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'PostgreSQL backup critical for {{ $labels.namespace }}/{{ $labels.service }}'
+        description: 'WAL-G lists no base backup from the last 48 hours. Verify the archive and run a new backup after correcting the failure.'
+
+    - alert: PostgresBackupRetentionLow
+      expr: |
+        max by (namespace, service) (walg_basebackup_count{job=~".+/spilo"}) < 3
+        and on (namespace, service) (time() - swpt:postgres_created_seconds:max > 72 * 3600)
+      for: 1h
+      labels:
+        severity: warning
+      annotations:
+        summary: 'Few PostgreSQL backups for {{ $labels.namespace }}/{{ $labels.service }}'
+        description: 'WAL-G lists fewer than three base backups. Check retention, storage lifecycle policies and recent backup runs.'
+
+    - alert: PostgresWALIntegrityFailure
+      expr: |
+        max by (namespace, service) (walg_wal_integrity_status{job=~".+/spilo",status="FAILURE"} == 1)
+        or max by (namespace, service) (walg_wal_archive_missing_count{job=~".+/spilo"} > 0)
+      for: 10m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'PostgreSQL WAL integrity failure for {{ $labels.namespace }}/{{ $labels.service }}'
+        description: 'WAL-G reports failed integrity or missing WAL segments. Check the archive for gaps that can prevent point-in-time recovery.'
+
+    - alert: PostgresWALArchivingFailed
+      expr: max by (namespace, service) (increase(pg_stat_archiver_failed_count{job=~".+/spilo"}[15m])) > 0
+      labels:
+        severity: warning
+      annotations:
+        summary: 'PostgreSQL WAL archiving failed for {{ $labels.namespace }}/{{ $labels.service }}'
+        description: 'PostgreSQL reported an archive failure in the last 15 minutes. Check archiver logs and confirm that archiving has resumed.'
+
+    # Require the metrics on the same primary pod. A healthy replica's
+    # scrape must not mask a missing backup exporter on the primary.
+    - alert: PostgresBackupMonitoringMissing
+      expr: |
+        (
+          swpt:postgres_created_seconds:max
+          or max by (namespace, service) (up{job=~".+/spilo"})
+        )
+        unless on (namespace, service) (
+          (patroni_primary{job=~".+/spilo"} == 1)
+          and on (namespace, service, pod) (up{job=~".+/spilo",endpoint="backup-exporter"} == 1)
+          and on (namespace, service, pod) walg_newest_basebackup{job=~".+/spilo"}
+          and on (namespace, service, pod) walg_basebackup_count{job=~".+/spilo"}
+          and on (namespace, service, pod) walg_wal_integrity_status{job=~".+/spilo",status="FAILURE"}
+          and on (namespace, service, pod) walg_wal_archive_missing_count{job=~".+/spilo"}
+          and on (namespace, service, pod) pg_stat_archiver_failed_count{job=~".+/spilo"}
+        )
+      for: 15m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'PostgreSQL backup monitoring missing for {{ $labels.namespace }}/{{ $labels.service }}'
+        description: 'No primary has a complete set of backup and WAL metrics. Check Patroni, the Spilo PodMonitor and both exporter containers.'
