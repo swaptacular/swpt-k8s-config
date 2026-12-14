@@ -1,0 +1,13 @@
+source:
+  kind: ConfigMap
+  name: swpt-trade-config
+  fieldPath: metadata.annotations.kustomize_trade_web_server_memory_limit
+targets:
+  - select:
+      kind: Deployment
+      name: trade-web-server
+    fieldPaths:
+      - spec.template.spec.containers.[name=web-server].resources.limits.memory
+    options:
+      create: true
+

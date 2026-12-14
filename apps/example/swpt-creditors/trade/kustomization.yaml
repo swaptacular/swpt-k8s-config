@@ -131,6 +131,10 @@ configMapGenerator:
       kustomize_trade_solver_cpu_limit: 4000m
       kustomize_trade_solver_memory_request: 94Mi
       kustomize_trade_solver_memory_limit: 1Gi
+      kustomize_trade_web_server_cpu_request: 20m
+      kustomize_trade_web_server_cpu_limit: 1000m
+      kustomize_trade_web_server_memory_request: 160Mi
+      kustomize_trade_web_server_memory_limit: 512Mi
       kustomize_postgres_exporter_cpu_request: 1m
       kustomize_postgres_exporter_cpu_limit: 2000m
       kustomize_postgres_exporter_memory_request: 13Mi
@@ -249,3 +253,7 @@ replacements:
 - path: ../../../base/swpt-creditors/trade/replacements/trade-solver-cpu-request.yaml
 - path: ../../../base/swpt-creditors/trade/replacements/trade-solver-memory-limit.yaml
 - path: ../../../base/swpt-creditors/trade/replacements/trade-solver-memory-request.yaml
+- path: ../../../base/swpt-creditors/trade/replacements/trade-web-server-cpu-limit.yaml
+- path: ../../../base/swpt-creditors/trade/replacements/trade-web-server-cpu-request.yaml
+- path: ../../../base/swpt-creditors/trade/replacements/trade-web-server-memory-limit.yaml
+- path: ../../../base/swpt-creditors/trade/replacements/trade-web-server-memory-request.yaml
