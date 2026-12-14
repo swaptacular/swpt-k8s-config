@@ -146,7 +146,7 @@ patches:
       value: 1
     - op: replace
       path: /spec/values/chunksCache/allocatedMemory
-      value: 128
+      value: 512
     - op: replace
       path: /spec/values/chunksCache/persistence/storageSize
       value: 2Gi
@@ -169,7 +169,7 @@ patches:
       value: 1
     - op: replace
       path: /spec/values/resultsCache/allocatedMemory
-      value: 64
+      value: 256
     - op: replace
       path: /spec/values/resultsCache/persistence/storageSize
       value: 2Gi
