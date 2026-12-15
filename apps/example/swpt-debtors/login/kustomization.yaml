@@ -130,7 +130,7 @@ configMapGenerator:
       kustomize_login_flush_cpu_limit: 1000m
       kustomize_login_flush_memory_request: 86Mi
       kustomize_login_flush_memory_limit: 1Gi
-      kustomize_postgres_exporter_cpu_request: 1m
+      kustomize_postgres_exporter_cpu_request: 5m
       kustomize_postgres_exporter_cpu_limit: 2000m
       kustomize_postgres_exporter_memory_request: 13Mi
       kustomize_postgres_exporter_memory_limit: 1Gi
@@ -138,7 +138,7 @@ configMapGenerator:
       kustomize_smtp_smarthost_cpu_limit: 1000m
       kustomize_smtp_smarthost_memory_request: 10Mi
       kustomize_smtp_smarthost_memory_limit: 1Gi
-      kustomize_walg_exporter_cpu_request: 1m
+      kustomize_walg_exporter_cpu_request: 10m
       kustomize_walg_exporter_cpu_limit: 2000m
       kustomize_walg_exporter_memory_request: 28Mi
       kustomize_walg_exporter_memory_limit: 1Gi

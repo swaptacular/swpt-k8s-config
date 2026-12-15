@@ -24,7 +24,7 @@ spec:
   # 2Gi, memory limit 2Gi, CPU request 1000m, CPU limit 2000m.
   resources:
     requests:
-      cpu: 10m
+      cpu: 90m
       memory: 350Mi
     limits:
       cpu: 500m

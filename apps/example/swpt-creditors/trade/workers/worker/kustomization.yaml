@@ -46,7 +46,7 @@ configMapGenerator:
         kustomize_internal_messages_consumer_cpu_limit: 2000m
         kustomize_internal_messages_consumer_memory_request: 80Mi
         kustomize_internal_messages_consumer_memory_limit: 1Gi
-        kustomize_messages_flusher_cpu_request: 1m
+        kustomize_messages_flusher_cpu_request: 50m
         kustomize_messages_flusher_cpu_limit: 2000m
         kustomize_messages_flusher_memory_request: 94Mi
         kustomize_messages_flusher_memory_limit: 1Gi
@@ -62,11 +62,11 @@ configMapGenerator:
         kustomize_transfers_triggerer_cpu_limit: 2000m
         kustomize_transfers_triggerer_memory_request: 92Mi
         kustomize_transfers_triggerer_memory_limit: 1Gi
-        kustomize_postgres_exporter_cpu_request: 1m
+        kustomize_postgres_exporter_cpu_request: 5m
         kustomize_postgres_exporter_cpu_limit: 2000m
         kustomize_postgres_exporter_memory_request: 13Mi
         kustomize_postgres_exporter_memory_limit: 1Gi
-        kustomize_walg_exporter_cpu_request: 1m
+        kustomize_walg_exporter_cpu_request: 10m
         kustomize_walg_exporter_cpu_limit: 2000m
         kustomize_walg_exporter_memory_request: 28Mi
         kustomize_walg_exporter_memory_limit: 1Gi
