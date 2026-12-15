@@ -118,7 +118,7 @@ spec:
           )
           and on (namespace, service, pod) swpt:postgres_primary
         )
-      for: 10m
+      for: 30m
       labels:
         severity: warning
       annotations:
