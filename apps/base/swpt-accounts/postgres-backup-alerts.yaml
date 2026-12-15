@@ -24,17 +24,32 @@ spec:
           )
         )
 
-    # Only the primary publishes WAL-G data. A zero timestamp means the
-    # archive is empty. Allow a new installation its first daily backup.
+    # Every sidecar can report WAL-G metrics. Match the current primary by pod.
+    - record: swpt:postgres_primary
+      expr: |
+        max by (namespace, service, pod) (patroni_primary{namespace='NAMESPACE',job=~".+/spilo"} == 1)
+
+    # Finish timestamps are per backup. Only backup_info distinguishes full
+    # backups from deltas. A new archive has a count but no timestamp yet.
+    - record: swpt:postgres_full_backup_finish_seconds:max
+      expr: |
+        max by (namespace, service, pod) (
+          (walg_backup_finish_timestamp{namespace='NAMESPACE',job=~".+/spilo"} > 0)
+          and on (namespace, service, pod, backup_name) walg_backup_info{job=~".+/spilo",backup_type="full"}
+          and on (namespace, service, pod) swpt:postgres_primary
+        )
+
     - record: swpt:postgres_backup_age_seconds
       expr: |
         time() - (
-          max by (namespace, service) (walg_newest_basebackup{namespace='NAMESPACE',job=~".+/spilo"} > 0)
+          max by (namespace, service) (swpt:postgres_full_backup_finish_seconds:max{namespace='NAMESPACE'})
           or (
             swpt:postgres_created_seconds:max{namespace='NAMESPACE'}
-            and on (namespace, service) (walg_newest_basebackup{job=~".+/spilo"} == 0)
+            and on (namespace, service) (
+              (walg_backups{job=~".+/spilo",backup_type="full"} == 0)
+              and on (namespace, service, pod) swpt:postgres_primary
+            )
           )
-          or max by (namespace, service) (walg_newest_basebackup{namespace='NAMESPACE',job=~".+/spilo"} == 0)
         )
 
     - alert: PostgresBackupOverdue
@@ -47,7 +62,7 @@ spec:
         severity: warning
       annotations:
         summary: 'PostgreSQL backup overdue for {{ $labels.namespace }}/{{ $labels.service }}'
-        description: 'WAL-G lists no base backup from the last 26 hours. Check the scheduled backup logs and object storage access.'
+        description: 'WAL-G lists no full backup from the last 26 hours. Check the scheduled backup logs and object storage access.'
 
     - alert: PostgresBackupCritical
       expr: swpt:postgres_backup_age_seconds{namespace='NAMESPACE'} > 48 * 3600
@@ -56,29 +71,59 @@ spec:
         severity: critical
       annotations:
         summary: 'PostgreSQL backup critical for {{ $labels.namespace }}/{{ $labels.service }}'
-        description: 'WAL-G lists no base backup from the last 48 hours. Verify the archive and run a new backup after correcting the failure.'
+        description: 'WAL-G lists no full backup from the last 48 hours. Verify the archive and run a new backup after correcting the failure.'
 
     - alert: PostgresBackupRetentionLow
       expr: |
-        max by (namespace, service) (walg_basebackup_count{namespace='NAMESPACE',job=~".+/spilo"}) < 3
+        max by (namespace, service) (
+          walg_backups{namespace='NAMESPACE',job=~".+/spilo",backup_type="full"}
+          and on (namespace, service, pod) swpt:postgres_primary
+        ) < 3
         and on (namespace, service) (time() - swpt:postgres_created_seconds:max > 72 * 3600)
       for: 1h
       labels:
         severity: warning
       annotations:
         summary: 'Few PostgreSQL backups for {{ $labels.namespace }}/{{ $labels.service }}'
-        description: 'WAL-G lists fewer than three base backups. Check retention, storage lifecycle policies and recent backup runs.'
+        description: 'WAL-G lists fewer than three full backups. Check retention, storage lifecycle policies and recent backup runs.'
 
+    # Require timeline_id so a legacy status="FAILURE" gauge at zero
+    # cannot be mistaken for a missing segment during the rollout.
     - alert: PostgresWALIntegrityFailure
       expr: |
-        max by (namespace, service) (walg_wal_integrity_status{namespace='NAMESPACE',job=~".+/spilo",status="FAILURE"} == 1)
-        or max by (namespace, service) (walg_wal_archive_missing_count{namespace='NAMESPACE',job=~".+/spilo"} > 0)
+        max by (namespace, service) (
+          (
+            (walg_wal_verify_status{namespace='NAMESPACE',job=~".+/spilo"} == 0)
+            or (walg_wal_integrity_status{namespace='NAMESPACE',job=~".+/spilo",timeline_id!=""} == 0)
+          )
+          and on (namespace, service, pod) swpt:postgres_primary
+        )
       for: 10m
       labels:
         severity: critical
       annotations:
         summary: 'PostgreSQL WAL integrity failure for {{ $labels.namespace }}/{{ $labels.service }}'
-        description: 'WAL-G reports failed integrity or missing WAL segments. Check the archive for gaps that can prevent point-in-time recovery.'
+        description: 'WAL-G reports a failed integrity or timeline check, or missing WAL segments. Check the archive for gaps that can prevent point-in-time recovery.'
+
+    # Failed commands can leave cached gauges intact. Allow a transient
+    # startup failure and two 10-minute backup polls in the lookback.
+    - alert: PostgresBackupCheckFailed
+      expr: |
+        max by (namespace, service) (
+          (
+            (walg_storage_up{namespace='NAMESPACE',job=~".+/spilo"} == 0)
+            or (walg_wal_verify_status{namespace='NAMESPACE',job=~".+/spilo"} != 1
+                and walg_wal_verify_status != 0)
+            or (increase(walg_scrape_errors_total{namespace='NAMESPACE',job=~".+/spilo"}[25m]) >= 2)
+          )
+          and on (namespace, service, pod) swpt:postgres_primary
+        )
+      for: 10m
+      labels:
+        severity: warning
+      annotations:
+        summary: 'PostgreSQL backup check failed for {{ $labels.namespace }}/{{ $labels.service }}'
+        description: 'Check WAL-G storage access, verification warnings and exporter command errors. Backup metrics may be stale.'
 
     - alert: PostgresWALArchivingFailed
       expr: max by (namespace, service) (increase(pg_stat_archiver_failed_count{namespace='NAMESPACE',job=~".+/spilo"}[15m])) > 0
@@ -97,12 +142,20 @@ spec:
           or max by (namespace, service) (up{namespace='NAMESPACE',job=~".+/spilo"})
         )
         unless on (namespace, service) (
-          (patroni_primary{job=~".+/spilo"} == 1)
+          swpt:postgres_primary
           and on (namespace, service, pod) (up{job=~".+/spilo",endpoint="backup-exporter"} == 1)
-          and on (namespace, service, pod) walg_newest_basebackup{job=~".+/spilo"}
-          and on (namespace, service, pod) walg_basebackup_count{job=~".+/spilo"}
-          and on (namespace, service, pod) walg_wal_integrity_status{job=~".+/spilo",status="FAILURE"}
-          and on (namespace, service, pod) walg_wal_archive_missing_count{job=~".+/spilo"}
+          and on (namespace, service, pod) walg_storage_up{job=~".+/spilo"}
+          and on (namespace, service, pod) walg_scrape_errors_total{job=~".+/spilo"}
+          and on (namespace, service, pod) walg_backups{job=~".+/spilo",backup_type="full"}
+          and on (namespace, service, pod) (
+            (walg_backups{job=~".+/spilo",backup_type="full"} == 0)
+            or (
+              swpt:postgres_full_backup_finish_seconds:max
+              and on (namespace, service, pod) walg_wal_integrity_status{job=~".+/spilo",timeline_id!=""}
+            )
+          )
+          and on (namespace, service, pod) walg_wal_verify_status{job=~".+/spilo",operation="integrity"}
+          and on (namespace, service, pod) walg_wal_verify_status{job=~".+/spilo",operation="timeline"}
           and on (namespace, service, pod) pg_stat_archiver_failed_count{job=~".+/spilo"}
         )
       for: 15m
