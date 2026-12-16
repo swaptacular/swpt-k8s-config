@@ -449,7 +449,7 @@ images:
   digest: sha256:7a396d200c4c023f5cf46a3dc45d202917df4ef184e33580c3177a70c4a3675b
 - name: swpt-stomp
   newName: ghcr.io/swaptacular/swpt_stomp
-  digest: sha256:b096fbb199b2c98e64a29e5cb23d02cb9c24747aebec5066b6ae92820bd84a13
+  digest: sha256:32655e35fde7687413e31e8ad6ab21833f7c6cadda8c5e6827cae5a87929aa0a
 - name: swpt-nfs-server
   newName: ghcr.io/swaptacular/swpt_nfs_server
   digest: sha256:366bd4af119b998b46df169ad15c889758e646377676598aac3e9f51bb2d02c1
