@@ -27,6 +27,7 @@ targets:
     fieldPaths:
       - spec.groups.0.rules.[record=swpt:postgres_backup_age_seconds].expr
       - spec.groups.0.rules.[alert=PostgresWALIntegrityFailure].expr
+      - spec.groups.0.rules.[alert=PostgresBackupCheckFailed].expr
       - spec.groups.0.rules.[alert=PostgresBackupMonitoringMissing].expr
     options:
       delimiter: "'"
@@ -35,7 +36,7 @@ targets:
       kind: PrometheusRule
       name: postgres-backup-alerts
     fieldPaths:
-      - spec.groups.0.rules.[record=swpt:postgres_backup_age_seconds].expr
+      - spec.groups.0.rules.[alert=PostgresBackupCheckFailed].expr
     options:
       delimiter: "'"
       index: 5

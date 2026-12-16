@@ -110,7 +110,7 @@ configMapGenerator:
         kustomize_postgres_exporter_image: ghcr.io/swaptacular/postgres-exporter@sha256:38606faa38c54787525fb0ff2fd6b41b4cfb75d455c1df294927c5f611699b17
         # This annotation specifies the container image for the WALG
         # exporter sidecar.
-        kustomize_walg_exporter_image: ghcr.io/swaptacular/wal-g-exporter@sha256:5f842526cdf313a3746acb8c991abc6e9243b6dc902bbf21638588e7b38803ad
+        kustomize_walg_exporter_image: ghcr.io/swaptacular/swpt-wal-g-exporter@sha256:768d13b224c178e421bc9f5f734b5492e30ab81c1ca19a899911008d27c25fa8
         # Do not change the next two lines!
         kustomize_zalando_top_level_domain: do
         kustomize_zalando_clone_timestamp: "2199-01-01T00:00:00.000+01:00"

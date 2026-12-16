@@ -255,6 +255,10 @@
       - name: backup-exporter
         containerPort: 9351
     env:
+      - name: PGAPPNAME
+        value: backup-exporter
+      - name: PGSSLMODE
+        value: require
       - name: PGHOST
         value: 127.0.0.1
       - name: PGPORT
