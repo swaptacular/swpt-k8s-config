@@ -27,7 +27,8 @@ possible. The resulting deployments are designed to:
     implementations.
 
 The rest of this file provides **step-by-step instructions** for
-deploying one or more Swaptacular nodes to a Kubernetes cluster:
+deploying one or more Swaptacular nodes to a Kubernetes cluster. Note
+that the cluster must have *at least* 24Gb of RAM:
 
 ## Fork and clone this repository
 
