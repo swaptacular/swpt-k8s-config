@@ -289,8 +289,8 @@ patches:
           cpu: 1m
           memory: 27Mi
         limits:
-          cpu: 100m
-          memory: 64Mi
+          cpu: 500m
+          memory: 128Mi
 
     # Specifies OCI image and CPU and memory requests and limits for
     # the Prometheus node-exporter pod. Note that the value for
