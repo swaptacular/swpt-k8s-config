@@ -17,7 +17,7 @@ metadata:
     # sidecars.
     kustomize_postgres_exporter_cpu_request: 5m
     kustomize_postgres_exporter_cpu_limit: 2000m
-    kustomize_postgres_exporter_memory_request: 13Mi
+    kustomize_postgres_exporter_memory_request: 18Mi
     kustomize_postgres_exporter_memory_limit: 1Gi
     kustomize_walg_exporter_cpu_request: 10m
     kustomize_walg_exporter_cpu_limit: 2000m

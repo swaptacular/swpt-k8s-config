@@ -33,7 +33,7 @@ configMapGenerator:
         # These annotations are used as sources for convenient Kustomize
         # replacements. They specify Kubernetes memory and CPU requests
         # and limits, for different shard container types.
-        kustomize_messages_consumer_cpu_request: 1m
+        kustomize_messages_consumer_cpu_request: 3m
         kustomize_messages_consumer_cpu_limit: 2000m
         kustomize_messages_consumer_memory_request: 73Mi
         kustomize_messages_consumer_memory_limit: 1Gi
@@ -45,13 +45,13 @@ configMapGenerator:
         kustomize_tasks_processor_cpu_limit: 2000m
         kustomize_tasks_processor_memory_request: 302Mi
         kustomize_tasks_processor_memory_limit: 600Mi
-        kustomize_web_server_cpu_request: 1m
+        kustomize_web_server_cpu_request: 10m
         kustomize_web_server_cpu_limit: 2000m
-        kustomize_web_server_memory_request: 119Mi
+        kustomize_web_server_memory_request: 200Mi
         kustomize_web_server_memory_limit: 200Mi
         kustomize_postgres_exporter_cpu_request: 5m
         kustomize_postgres_exporter_cpu_limit: 2000m
-        kustomize_postgres_exporter_memory_request: 13Mi
+        kustomize_postgres_exporter_memory_request: 18Mi
         kustomize_postgres_exporter_memory_limit: 1Gi
         kustomize_walg_exporter_cpu_request: 10m
         kustomize_walg_exporter_cpu_limit: 2000m

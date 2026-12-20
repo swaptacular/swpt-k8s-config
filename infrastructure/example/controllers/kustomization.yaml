@@ -49,8 +49,8 @@ patches:
       path: /spec/template/spec/containers/0/resources
       value:
         requests:
-          cpu: 1m
-          memory: 33Mi
+          cpu: 5m
+          memory: 96Mi
         limits:
           cpu: 500m
           memory: 500Mi
@@ -68,8 +68,8 @@ patches:
       path: /spec/template/spec/containers/0/resources
       value:
         requests:
-          cpu: 1m
-          memory: 24Mi
+          cpu: 8m
+          memory: 80Mi
         limits:
           cpu: 200m
           memory: 500Mi
@@ -87,8 +87,8 @@ patches:
       path: /spec/template/spec/containers/0/resources
       value:
         requests:
-          cpu: 1m
-          memory: 28Mi
+          cpu: 10m
+          memory: 80Mi
         limits:
           cpu: 300m
           memory: 500Mi
@@ -138,8 +138,8 @@ patches:
       path: /spec/template/spec/containers/0/resources
       value:
         requests:
-          cpu: 1m
-          memory: 24Mi
+          cpu: 8m
+          memory: 80Mi
           ephemeral-storage: 500Mi
         limits:
           cpu: 500m
@@ -181,8 +181,8 @@ patches:
       path: /spec/values/prometheusOperator/resources
       value:
         requests:
-          cpu: 1m
-          memory: 37Mi
+          cpu: 5m
+          memory: 96Mi
         limits:
           cpu: 200m
           memory: 200Mi
@@ -266,8 +266,8 @@ patches:
       path: /spec/values/alertmanager/alertmanagerSpec/resources
       value:
         requests:
-          cpu: 1m
-          memory: 35Mi
+          cpu: 3m
+          memory: 64Mi
         limits:
           cpu: 200m
           memory: 200Mi
@@ -286,8 +286,8 @@ patches:
       path: /spec/values/kube-state-metrics/resources
       value:
         requests:
-          cpu: 1m
-          memory: 27Mi
+          cpu: 15m
+          memory: 64Mi
         limits:
           cpu: 500m
           memory: 128Mi
@@ -306,8 +306,8 @@ patches:
       path: /spec/values/prometheus-node-exporter/resources
       value:
         requests:
-          cpu: 1m
-          memory: 19Mi
+          cpu: 8m
+          memory: 40Mi
         limits:
           cpu: "1"
           memory: 50Mi
@@ -325,8 +325,8 @@ patches:
       path: /spec/values/prometheus/prometheusSpec/resources
       value:
         requests:
-          cpu: 1m
-          memory: 200Mi
+          cpu: 150m
+          memory: 1024Mi
         limits:
           cpu: 1000m
           memory: 1Gi
@@ -370,8 +370,8 @@ patches:
       path: /spec/values/grafana/resources
       value:
         requests:
-          cpu: 1m
-          memory: 153Mi
+          cpu: 120m
+          memory: 384Mi
         limits:
           cpu: 500m
           memory: 1000Mi
@@ -389,7 +389,7 @@ patches:
       path: /spec/values/grafana/sidecar/resources
       value:
         requests:
-          cpu: 1m
+          cpu: 2m
           memory: 106Mi
         limits:
           cpu: 500m
@@ -426,7 +426,7 @@ patches:
       value:
         requests:
           cpu: 1m
-          memory: 4Mi
+          memory: 12Mi
         limits:
           cpu: 500m
           memory: 128Mi

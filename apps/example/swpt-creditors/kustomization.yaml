@@ -267,19 +267,19 @@ configMapGenerator:
       # Kubernetes memory and CPU requests and limits, for various
       # containers.
       #
-      kustomize_ingress_nginx_cpu_request: 1m
+      kustomize_ingress_nginx_cpu_request: 12m
       kustomize_ingress_nginx_cpu_limit: 4000m
       kustomize_ingress_nginx_memory_request: 90Mi
       kustomize_ingress_nginx_memory_limit: 1Gi
 
       kustomize_swagger_ui_cpu_request: 1m
       kustomize_swagger_ui_cpu_limit: 1000m
-      kustomize_swagger_ui_memory_request: 12Mi
+      kustomize_swagger_ui_memory_request: 36Mi
       kustomize_swagger_ui_memory_limit: 1Gi
 
       kustomize_swpt_creditors_ui_cpu_request: 1m
       kustomize_swpt_creditors_ui_cpu_limit: 1000m
-      kustomize_swpt_creditors_ui_memory_request: 12Mi
+      kustomize_swpt_creditors_ui_memory_request: 24Mi
       kustomize_swpt_creditors_ui_memory_limit: 1Gi
 
 - name: swpt-hydra
@@ -322,7 +322,7 @@ configMapGenerator:
       # Kubernetes memory and CPU requests and limits, for the Ory
       # Hydra server containers.
       #
-      kustomize_hydra_cpu_request: 1m
+      kustomize_hydra_cpu_request: 2m
       kustomize_hydra_cpu_limit: 1000m
       kustomize_hydra_memory_request: 34Mi
       kustomize_hydra_memory_limit: 1Gi

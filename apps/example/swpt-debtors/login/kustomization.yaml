@@ -122,17 +122,17 @@ configMapGenerator:
       # Kubernetes memory and CPU requests and limits, for various
       # containers.
       #
-      kustomize_login_webserver_cpu_request: 1m
+      kustomize_login_webserver_cpu_request: 3m
       kustomize_login_webserver_cpu_limit: 1000m
       kustomize_login_webserver_memory_request: 84Mi
       kustomize_login_webserver_memory_limit: 1Gi
-      kustomize_login_flush_cpu_request: 1m
+      kustomize_login_flush_cpu_request: 6m
       kustomize_login_flush_cpu_limit: 1000m
       kustomize_login_flush_memory_request: 86Mi
       kustomize_login_flush_memory_limit: 1Gi
       kustomize_postgres_exporter_cpu_request: 5m
       kustomize_postgres_exporter_cpu_limit: 2000m
-      kustomize_postgres_exporter_memory_request: 13Mi
+      kustomize_postgres_exporter_memory_request: 18Mi
       kustomize_postgres_exporter_memory_limit: 1Gi
       kustomize_smtp_smarthost_cpu_request: 1m
       kustomize_smtp_smarthost_cpu_limit: 1000m
