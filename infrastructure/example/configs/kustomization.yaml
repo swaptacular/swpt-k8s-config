@@ -345,7 +345,7 @@ patches:
             - op: test
               path: /spec/template/spec/containers/0/name
               value: memcached
-            - op: replace
+            - op: add
               path: /spec/template/spec/containers/0/resources/requests/cpu
               value: 100m
 
@@ -358,7 +358,7 @@ patches:
             - op: test
               path: /spec/template/spec/containers/0/name
               value: memcached
-            - op: replace
+            - op: add
               path: /spec/template/spec/containers/0/resources/requests/cpu
               value: 100m
 
