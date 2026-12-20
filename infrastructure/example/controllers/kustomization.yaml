@@ -329,7 +329,7 @@ patches:
           memory: 1024Mi
         limits:
           cpu: 1000m
-          memory: 1Gi
+          memory: 2Gi
 
     # Specifies the number of days for which the Prometheus server
     # will keep the collected metrics. The default is 10d, which is
