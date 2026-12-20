@@ -37,8 +37,8 @@ patches:
       path: /spec/template/spec/containers/0/resources
       value:
         requests:
-          cpu: 1m
-          memory: 30Mi
+          cpu: 8m
+          memory: 104Mi
         limits:
           cpu: 100m
           memory: 500Mi
@@ -56,8 +56,8 @@ patches:
       path: /spec/template/spec/containers/0/resources
       value:
         requests:
-          cpu: 1m
-          memory: 39Mi
+          cpu: 8m
+          memory: 96Mi
         limits:
           cpu: 100m
           memory: 500Mi
@@ -75,8 +75,8 @@ patches:
       path: /spec/template/spec/containers/0/resources
       value:
         requests:
-          cpu: 1m
-          memory: 20Mi
+          cpu: 3m
+          memory: 80Mi
         limits:
           cpu: 100m
           memory: 500Mi

@@ -202,9 +202,9 @@ configMapGenerator:
       # Kubernetes memory and CPU requests and limits, for various
       # containers.
       #
-      kustomize_ingress_nginx_cpu_request: 1m
+      kustomize_ingress_nginx_cpu_request: 12m
       kustomize_ingress_nginx_cpu_limit: 4000m
-      kustomize_ingress_nginx_memory_request: 90Mi
+      kustomize_ingress_nginx_memory_request: 112Mi
       kustomize_ingress_nginx_memory_limit: 1Gi
 
 - name: stomp-config
@@ -283,7 +283,7 @@ configMapGenerator:
       #
       kustomize_apiproxy_cpu_request: 1m
       kustomize_apiproxy_cpu_limit: 1000m
-      kustomize_apiproxy_memory_request: 19Mi
+      kustomize_apiproxy_memory_request: 72Mi
       kustomize_apiproxy_memory_limit: 1Gi
 
 - name: git-ops-config

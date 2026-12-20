@@ -38,8 +38,8 @@ patches:
     - op: replace
       path: /spec/template/spec/containers/0/resources/requests
       value:
-        cpu: 5m
-        memory: 50Mi
+        cpu: 20m
+        memory: 90Mi
 
   target:
     version: v1
@@ -270,8 +270,8 @@ patches:
       path: /spec/values/write/resources
       value:
         requests:
-          cpu: 1m
-          memory: 138Mi
+          cpu: 65m
+          memory: 224Mi
         limits:
           cpu: 1000m
           memory: 1000Mi
@@ -281,8 +281,8 @@ patches:
       path: /spec/values/read/resources
       value:
         requests:
-          cpu: 1m
-          memory: 242Mi
+          cpu: 55m
+          memory: 400Mi
         limits:
           cpu: 1000m
           memory: 1000Mi
@@ -292,8 +292,8 @@ patches:
       path: /spec/values/backend/resources
       value:
         requests:
-          cpu: 1m
-          memory: 101Mi
+          cpu: 45m
+          memory: 192Mi
         limits:
           cpu: 1000m
           memory: 1000Mi
@@ -303,7 +303,7 @@ patches:
       path: /spec/values/gateway/resources
       value:
         requests:
-          cpu: 1m
+          cpu: 6m
           memory: 13Mi
         limits:
           cpu: 1000m
@@ -314,8 +314,8 @@ patches:
       path: /spec/values/lokiCanary/resources
       value:
         requests:
-          cpu: 1m
-          memory: 32Mi
+          cpu: 10m
+          memory: 64Mi
         limits:
           cpu: 1000m
           memory: 1000Mi
@@ -326,10 +326,41 @@ patches:
       value:
         requests:
           cpu: 1m
-          memory: 89Mi
+          memory: 104Mi
         limits:
           cpu: 1000m
           memory: 1000Mi
+
+    # Override only Memcached CPU so the chart still calculates memory
+    # requests and limits from each cache's allocatedMemory.
+    - op: add
+      path: /spec/postRenderers/0/kustomize/patches
+      value:
+        - target:
+            group: apps
+            version: v1
+            kind: StatefulSet
+            name: loki-chunks-cache
+          patch: |-
+            - op: test
+              path: /spec/template/spec/containers/0/name
+              value: memcached
+            - op: add
+              path: /spec/template/spec/containers/0/resources/requests/cpu
+              value: 100m
+
+        - target:
+            group: apps
+            version: v1
+            kind: StatefulSet
+            name: loki-results-cache
+          patch: |-
+            - op: test
+              path: /spec/template/spec/containers/0/name
+              value: memcached
+            - op: add
+              path: /spec/template/spec/containers/0/resources/requests/cpu
+              value: 100m
 
     # Memcached exporter sidecars.
     - op: replace
@@ -337,7 +368,7 @@ patches:
       value:
         requests:
           cpu: 1m
-          memory: 15Mi
+          memory: 32Mi
         limits:
           cpu: 1000m
           memory: 1000Mi
@@ -384,8 +415,8 @@ patches:
       path: /spec/pools/0/resources
       value:
         requests:
-          cpu: 1m
-          memory: 144Mi
+          cpu: 30m
+          memory: 448Mi
         limits:
           cpu: 1000m
           memory: 1000Mi
@@ -396,8 +427,8 @@ patches:
       value:
         resources:
           requests:
-            cpu: 1m
-            memory: 15Mi
+            cpu: 7m
+            memory: 24Mi
           limits:
             cpu: 1000m
             memory: 1000Mi
@@ -424,8 +455,8 @@ patches:
       path: /spec/values/resources
       value:
         requests:
-          cpu: 1m
-          memory: 83Mi
+          cpu: 170m
+          memory: 128Mi
         limits:
           cpu: "1"
           memory: 128Mi
@@ -462,8 +493,8 @@ patches:
       path: /spec/values/resources
       value:
         requests:
-          cpu: 1m
-          memory: 29Mi
+          cpu: 5m
+          memory: 96Mi
           ephemeral-storage: 5Mi
         limits:
           cpu: 150m
