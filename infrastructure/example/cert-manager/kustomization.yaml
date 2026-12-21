@@ -78,7 +78,7 @@ patches:
           cpu: 3m
           memory: 80Mi
         limits:
-          cpu: 100m
+          cpu: 500m
           memory: 500Mi
 
   target:
