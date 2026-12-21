@@ -28,8 +28,9 @@ patches:
     namespace: kube-system
   path: ../../base/configs/metrics-server/patches/kubelet-insecure-tls.yaml
 
-# This patch configures the CPU and memory requests for the metrics
-# server pod. The default is cpu: 100m, and memory: 200Mi, which
+# Configure resource requests and readiness and liveness probe
+# timeouts for metrics-server.
+# The default is cpu: 100m, and memory: 200Mi, which
 # should be enough for clusters with up to 100 nodes. For clusters of
 # more than 100 nodes, additional: 1m core per node, and 2MiB memory
 # per node should be requested.
@@ -40,6 +41,12 @@ patches:
       value:
         cpu: 20m
         memory: 90Mi
+    - op: add
+      path: /spec/template/spec/containers/0/readinessProbe/timeoutSeconds
+      value: 3
+    - op: add
+      path: /spec/template/spec/containers/0/livenessProbe/timeoutSeconds
+      value: 5
 
   target:
     version: v1

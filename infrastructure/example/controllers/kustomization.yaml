@@ -168,9 +168,10 @@ patches:
       path: /spec/values/global/imageRegistry
       value: ghcr.io
 
-    # Specifies OCI image and CPU and memory requests and limits for
-    # the Prometheus operator pod. Note that the `sha` value MUST NOT
-    # be prefixed with "sha256:".
+    # Configure the OCI image, CPU and memory requests and limits,
+    # and readiness and liveness probe timeouts for
+    # the Prometheus operator pod. The `sha` value MUST NOT be
+    # prefixed with "sha256:".
     - op: replace
       path: /spec/values/prometheusOperator/image/repository
       value: swaptacular/prometheus-operator
@@ -186,6 +187,14 @@ patches:
         limits:
           cpu: 200m
           memory: 200Mi
+    - op: add
+      path: /spec/values/prometheusOperator/readinessProbe
+      value:
+        timeoutSeconds: 3
+    - op: add
+      path: /spec/values/prometheusOperator/livenessProbe
+      value:
+        timeoutSeconds: 5
 
     # Specifies OCI image and CPU and memory requests and limits for
     # Prometheus's configuration reloader sidecar containers. Note
@@ -357,9 +366,10 @@ patches:
       path: /spec/values/grafana/persistence/size
       value: 1Gi
 
-    # Specifies OCI image and CPU and memory requests and limits for
-    # the Grafana pod. Note that the `sha` value MUST NOT be prefixed
-    # with "sha256:".
+    # Configure the OCI image, CPU and memory requests and limits,
+    # and readiness probe timeout for
+    # the Grafana pod. The `sha` value MUST NOT be
+    # prefixed with "sha256:".
     - op: replace
       path: /spec/values/grafana/image/repository
       value: swaptacular/grafana
@@ -375,6 +385,10 @@ patches:
         limits:
           cpu: 500m
           memory: 1000Mi
+    - op: add
+      path: /spec/values/grafana/readinessProbe
+      value:
+        timeoutSeconds: 3
 
     # Specifies OCI image and CPU and memory requests and limits for
     # the Grafana pod sidecars. Note that the `sha` value MUST NOT be

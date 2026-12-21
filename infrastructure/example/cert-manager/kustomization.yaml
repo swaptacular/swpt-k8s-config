@@ -67,8 +67,8 @@ patches:
     name: cert-manager-cainjector
     namespace: cert-manager
 
-# This patch configures the CPU and memory requests and limits for the
-# Cert-manager's webhook pod.
+# Configure resources and readiness and liveness probe timeouts
+# for the cert-manager webhook.
 #
 - patch: |-
     - op: add
@@ -80,6 +80,12 @@ patches:
         limits:
           cpu: 100m
           memory: 500Mi
+    - op: add
+      path: /spec/template/spec/containers/0/readinessProbe/timeoutSeconds
+      value: 3
+    - op: add
+      path: /spec/template/spec/containers/0/livenessProbe/timeoutSeconds
+      value: 5
 
   target:
     kind: Deployment
