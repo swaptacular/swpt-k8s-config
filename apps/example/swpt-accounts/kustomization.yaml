@@ -314,7 +314,7 @@ replicas:
 images:
 - name: swpt-accounts
   newName: ghcr.io/swaptacular/swpt_accounts
-  digest: sha256:d24deb0c4be9381acdafea8f8c3cab6cf026b129ad29e5f5d58a041334e2aef1
+  digest: sha256:14e9b5d1f3157f2a9b9fa9d5cc91a72a99e9466e6ab52b370466f597dcef1d0f
 - name: swpt-apiproxy
   newName: ghcr.io/swaptacular/swpt_apiproxy
   digest: sha256:7a396d200c4c023f5cf46a3dc45d202917df4ef184e33580c3177a70c4a3675b
