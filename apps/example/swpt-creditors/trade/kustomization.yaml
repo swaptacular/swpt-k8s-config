@@ -167,10 +167,10 @@ replicas:
 images:
 - name: swpt-trade
   newName: ghcr.io/swaptacular/swpt_trade
-  digest: sha256:cf508ac72527786ec5b2bef872c34a9970bbda82ae955a65435343fbb367f11f
+  digest: sha256:5bc0fdf78475344d876896a20a31879b73767f0eb0310896c66c4f8688bda00b
 - name: swpt-trade-swagger-ui
   newName: ghcr.io/swaptacular/swpt_trade_swagger_ui
-  digest: sha256:a3c99058a31ade733f9ff75443a3772f75b2d9cafd3c1a3a8c8aa866e17158dc
+  digest: sha256:f7cbcc14fcadb1d31c1ca13a577ff1ed629d32aa707293acc6118a247c000bfc
 
 secretGenerator:
 - name: postgres.trade-solver-db.credentials.postgresql.acid.zalan.do

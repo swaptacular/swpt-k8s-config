@@ -440,10 +440,10 @@ replicas:
 images:
 - name: swpt-creditors
   newName: ghcr.io/swaptacular/swpt_creditors
-  digest: sha256:b1e032d02949686fbb5732b90d410dac64549b6bbe181939b223016b0028c92f
+  digest: sha256:cf81349962740a6d6760ca94e1300d29ea8d93e4a48ed2716798d2541d8b933f
 - name: swpt-creditors-swagger-ui
   newName: ghcr.io/swaptacular/swpt_creditors_swagger_ui
-  digest: sha256:7dab293f1e3cc20afeda7f06233b5bcc0e377b81da56eb5f0c32da322a01c004
+  digest: sha256:3501606a17776fd7aecdf0704cb01a1c2617f3139a5ffae8f414f93ac61690ab
 - name: swpt-apiproxy
   newName: ghcr.io/swaptacular/swpt_apiproxy
   digest: sha256:7a396d200c4c023f5cf46a3dc45d202917df4ef184e33580c3177a70c4a3675b
