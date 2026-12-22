@@ -847,6 +847,20 @@ FluxCD will periodically check for changes in the repository hosted on
 the Git server in your Kubernetes cluster and reconcile the state of
 the cluster.
 
+## Background processing modes
+
+The Accounts and Creditors `tasks-processor` deployments use the
+`tasks` command. The Trade `turn-roller` deployment uses `turn_roller`.
+Keep the separate consumer, flusher, web, HTTP fetcher and transfer
+trigger deployments enabled for their respective services. Running
+`all` or `worker` alongside the corresponding background deployment
+would duplicate work for the same database.
+
+When upgrading, update the pinned application images to versions that
+support these commands before applying the new deployment arguments.
+For rollback, restore the previous deployment arguments and environment
+overrides before reverting the images.
+
 ## Scaling up
 
 As the number of users grow, you may need to increase the number of
