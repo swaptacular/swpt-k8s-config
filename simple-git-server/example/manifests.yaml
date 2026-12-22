@@ -58,7 +58,7 @@ spec:
               memory: 1Gi
             requests:
               cpu: 100m
-              memory: 128Mi
+              memory: 64Mi
           volumeMounts:
             - mountPath: "/srv/git/"
               name: git-repositories
@@ -102,7 +102,7 @@ spec:
               memory: 128Mi
             requests:
               cpu: 100m
-              memory: 64Mi
+              memory: 32Mi
           volumeMounts:
             - name: nginx-ssl-certificate
               mountPath: "/etc/nginx/ssl"

@@ -91,11 +91,11 @@ configMapGenerator:
       #
       kustomize_nfs_server_cpu_request: 15m
       kustomize_nfs_server_cpu_limit: 1000m
-      kustomize_nfs_server_memory_request: 64Mi
+      kustomize_nfs_server_memory_request: 32Mi
       kustomize_nfs_server_memory_limit: 1Gi
       kustomize_git_pull_cpu_request: 5m
       kustomize_git_pull_cpu_limit: 1000m
-      kustomize_git_pull_memory_request: 64Mi
+      kustomize_git_pull_memory_request: 32Mi
       kustomize_git_pull_memory_limit: 1Gi
 
 # OCI images to use for the different containers:
