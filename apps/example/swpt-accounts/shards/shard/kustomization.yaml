@@ -91,7 +91,7 @@ configMapGenerator:
         kustomize_messages_flusher_memory_limit: 1Gi
         kustomize_tasks_processor_cpu_request: 45m
         kustomize_tasks_processor_cpu_limit: 2000m
-        kustomize_tasks_processor_memory_request: 743Mi
+        kustomize_tasks_processor_memory_request: 512Mi
         kustomize_tasks_processor_memory_limit: 1Gi
         kustomize_web_server_cpu_request: 4m
         kustomize_web_server_cpu_limit: 2000m
