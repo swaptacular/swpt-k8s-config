@@ -37,11 +37,11 @@ configMapGenerator:
         # and limits, for different shard container types.
         kustomize_messages_consumer_cpu_request: 3m
         kustomize_messages_consumer_cpu_limit: 2000m
-        kustomize_messages_consumer_memory_request: 80Mi
+        kustomize_messages_consumer_memory_request: 100Mi
         kustomize_messages_consumer_memory_limit: 1Gi
         kustomize_messages_flusher_cpu_request: 75m
         kustomize_messages_flusher_cpu_limit: 2000m
-        kustomize_messages_flusher_memory_request: 84Mi
+        kustomize_messages_flusher_memory_request: 96Mi
         kustomize_messages_flusher_memory_limit: 1Gi
         kustomize_tasks_processor_cpu_request: 30m
         kustomize_tasks_processor_cpu_limit: 2000m
