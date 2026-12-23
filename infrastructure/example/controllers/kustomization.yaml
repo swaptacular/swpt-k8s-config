@@ -426,7 +426,7 @@ patches:
       value:
         requests:
           cpu: 1m
-          memory: 12Mi
+          memory: 16Mi
         limits:
           cpu: 500m
           memory: 128Mi

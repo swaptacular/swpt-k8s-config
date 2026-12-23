@@ -250,12 +250,12 @@ configMapGenerator:
 
       kustomize_swagger_ui_cpu_request: 1m
       kustomize_swagger_ui_cpu_limit: 1000m
-      kustomize_swagger_ui_memory_request: 36Mi
+      kustomize_swagger_ui_memory_request: 40Mi
       kustomize_swagger_ui_memory_limit: 1Gi
 
       kustomize_swpt_debtors_ui_cpu_request: 1m
       kustomize_swpt_debtors_ui_cpu_limit: 1000m
-      kustomize_swpt_debtors_ui_memory_request: 32Mi
+      kustomize_swpt_debtors_ui_memory_request: 36Mi
       kustomize_swpt_debtors_ui_memory_limit: 1Gi
 
 - name: swpt-hydra
