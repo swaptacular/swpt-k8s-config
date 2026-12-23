@@ -334,7 +334,7 @@ configMapGenerator:
       #
       kustomize_stomp_server_cpu_request: 1m
       kustomize_stomp_server_cpu_limit: 1000m
-      kustomize_stomp_server_memory_request: 26Mi
+      kustomize_stomp_server_memory_request: 28Mi
       kustomize_stomp_server_memory_limit: 1Gi
 
 - name: apiproxy-config
@@ -379,7 +379,7 @@ configMapGenerator:
       #
       kustomize_apiproxy_cpu_request: 1m
       kustomize_apiproxy_cpu_limit: 1000m
-      kustomize_apiproxy_memory_request: 24Mi
+      kustomize_apiproxy_memory_request: 30Mi
       kustomize_apiproxy_memory_limit: 1Gi
 
 - name: git-ops-config
