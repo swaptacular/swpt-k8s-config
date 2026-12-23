@@ -1,0 +1,46 @@
+# The sidecar writes table-rows.json into a separate directory per node.
+# Keep uid first in the dashboard JSON. The first pair of underscores
+# encloses the namespace in the UID, " / " separates title segments,
+# and single quotes delimit only the two PromQL namespace matchers.
+source:
+  kind: ConfigMap
+  name: grafana-table-rows
+  fieldPath: metadata.namespace
+targets:
+  - select:
+      kind: ConfigMap
+      name: grafana-table-rows
+    fieldPaths:
+      - metadata.annotations.k8s-sidecar-target-directory
+  - select:
+      kind: ConfigMap
+      name: grafana-table-rows
+    fieldPaths:
+      - data.[table-rows.json]
+    options:
+      delimiter: "_"
+      index: 1
+  - select:
+      kind: ConfigMap
+      name: grafana-table-rows
+    fieldPaths:
+      - data.[table-rows.json]
+    options:
+      delimiter: " / "
+      index: 1
+  - select:
+      kind: ConfigMap
+      name: grafana-table-rows
+    fieldPaths:
+      - data.[table-rows.json]
+    options:
+      delimiter: "'"
+      index: 1
+  - select:
+      kind: ConfigMap
+      name: grafana-table-rows
+    fieldPaths:
+      - data.[table-rows.json]
+    options:
+      delimiter: "'"
+      index: 3
