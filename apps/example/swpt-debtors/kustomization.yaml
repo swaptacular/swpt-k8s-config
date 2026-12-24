@@ -558,6 +558,7 @@ resources:
 - node-data/peers/
 
 replacements:
+- path: ../../base/swpt-debtors/replacements/grafana-table-rows-namespace.yaml
 - path: ../../base/swpt-debtors/replacements/postgres-backup-alerts.yaml
 - path: ../../base/swpt-debtors/replacements/nfs-cluster-ip.yaml
 - path: ../../base/swpt-debtors/replacements/nfs-pv-name.yaml

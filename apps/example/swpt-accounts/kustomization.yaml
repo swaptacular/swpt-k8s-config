@@ -443,6 +443,7 @@ patches:
     version: v1beta1
 
 replacements:
+- path: ../../base/swpt-accounts/replacements/grafana-table-rows-namespace.yaml
 - path: ../../base/swpt-accounts/replacements/postgres-backup-alerts.yaml
 - path: ../../base/swpt-accounts/replacements/nfs-cluster-ip.yaml
 - path: ../../base/swpt-accounts/replacements/nfs-pv-name.yaml
